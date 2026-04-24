@@ -1,0 +1,64 @@
+# === Normalización de saltos de línea ===
+# Garantiza consistencia entre Windows (CRLF) y Linux/macOS (LF).
+# Los archivos se guardan como LF en el repositorio, y Git los convierte
+# automaticamente al formato nativo del sistema operativo al hacer checkout.
+
+# Comportamiento por defecto: Git decide automaticamente para archivos de texto
+* text=auto
+
+# === Archivos de texto conocidos: forzar LF en el repositorio ===
+*.md       text eol=lf
+*.txt      text eol=lf
+*.json     text eol=lf
+*.yml      text eol=lf
+*.yaml     text eol=lf
+*.js       text eol=lf
+*.jsx      text eol=lf
+*.ts       text eol=lf
+*.tsx      text eol=lf
+*.html     text eol=lf
+*.css      text eol=lf
+*.scss     text eol=lf
+
+# === Archivos especificos de Windows: mantener CRLF ===
+*.bat      text eol=crlf
+*.cmd      text eol=crlf
+*.ps1      text eol=crlf
+
+# === Archivos especificos de Unix: mantener LF ===
+*.sh       text eol=lf
+
+# === Archivos binarios: no modificar nunca ===
+# Imagenes
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.gif      binary
+*.ico      binary
+*.webp     binary
+*.svg      binary
+
+# Fuentes
+*.woff     binary
+*.woff2    binary
+*.ttf      binary
+*.otf      binary
+*.eot      binary
+
+# Archivos comprimidos
+*.zip      binary
+*.tar      binary
+*.gz       binary
+
+# Ejecutables y builds
+*.exe      binary
+*.dll      binary
+*.apk      binary
+*.aab      binary
+*.ipa      binary
+
+# Documentos
+*.pdf      binary
+*.docx     binary
+*.xlsx     binary
+*.pptx     binary

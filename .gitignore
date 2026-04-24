@@ -1,0 +1,48 @@
+# === Datos privados / referencias personales ===
+# Archivo que contiene el mapeo de referencias genéricas a valores reales.
+# NUNCA debe subirse al repositorio remoto.
+# Esta regla aplica en cualquier ubicación dentro del repo.
+referencias.md
+
+# === Node.js / npm ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# === Expo ===
+.expo/
+.expo-shared/
+dist/
+web-build/
+
+# === Builds de la app ===
+*.apk
+*.aab
+*.ipa
+
+# === Variables de entorno ===
+.env
+.env.local
+.env.*.local
+
+# === Logs ===
+*.log
+logs/
+
+# === Sistema operativo ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Editor / IDE ===
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# === Builds y cache ===
+*.tsbuildinfo
+.next/
+out/
+build/
