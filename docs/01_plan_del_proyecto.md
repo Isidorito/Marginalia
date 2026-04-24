@@ -27,6 +27,8 @@
 | 2.9 | 24/04/2026 | Agregada sección "Acciones personalizadas" a definiciones base. Primera acción registrada: `accion1` (presentar todos los archivos del proyecto en su versión actual). |
 | 2.10 | 24/04/2026 | Sanitización del lenguaje sobre el incidente de ngrok: reemplazadas menciones específicas a los mecanismos de remediación del empleador ("cuarentena", "acceso a internet limitado", "día hábil perdido") por descripciones genéricas que preservan el aprendizaje sin exponer procedimientos internos. |
 | 2.11 | 24/04/2026 | Ampliada la sección "Control de versiones (Git)" en definiciones base: mención de `.gitattributes` desde el inicio, convención Conventional Commits explicitada, rama principal `main` como estándar. |
+| 2.12 | 24/04/2026 | Repositorio GitHub creado como público (registrado en decisiones). Fortalecida la regla de sanitización en definiciones base para hacer explícita la premisa de visibilidad pública y la revisión pre-commit. |
+| 2.13 | 24/04/2026 | Agregada sección "Flujo de trabajo: crítica post-commit" a las definiciones base. Los errores se corrigen en commits subsiguientes (no en revisiones silenciosas), generando un log auditable que es parte del valor del ejercicio. |
 
 ---
 
@@ -69,12 +71,15 @@
 
 > Práctica que protege datos personales cuando el proyecto se sube a un repositorio público.
 
-- Todos los datos personales (nombres, emails, usuarios, paths con nombre de usuario, tokens, IPs, etc.) se reemplazan en la documentación pública por **referencias genéricas** con formato `<objeto><número secuencial>`. Ejemplos: `name1`, `mail1`, `mail2`, `user1`, `path1`.
+**Premisa fuerte en este proyecto:** el repositorio es público. Cualquier dato que llegue al repositorio es visible para cualquier persona en internet. Toda la documentación debe estar sanitizada antes de cada push.
+
+- Todos los datos personales (nombres, emails, usuarios, paths con nombre de usuario, tokens, IPs, etc.) se reemplazan en la documentación pública por **referencias genéricas** con formato `<objeto><número secuencial>`. Ejemplos: `name1`, `mail1`, `mail2`, `user1`, `path1`, `url1`, `ip1`.
 - El mapeo de cada referencia a su valor real vive en un único archivo privado: `referencias.md`.
 - Ese archivo **se incluye en `.gitignore`** para que nunca se suba al repositorio remoto.
 - Al agregar una nueva referencia, se asigna el siguiente número secuencial disponible para ese tipo.
 - Git mantiene el nombre y email reales a nivel local (para firmar commits), pero esos datos no aparecen en la documentación del repo.
 - **Desde el inicio de cualquier proyecto nuevo**, se sugiere la creación de `referencias.md` y su inclusión en `.gitignore`, aunque aún no haya datos que referenciar. Es más fácil nacer con esa estructura que agregarla cuando ya hay datos filtrados.
+- **Antes de cada commit** (especialmente en proyectos públicos), revisar el diff para verificar que no se esté filtrando ningún dato personal, procedimiento interno del empleador, o información sensible.
 
 ### Naturaleza del dato — case sensitivity
 
@@ -93,6 +98,16 @@
 - **No disfrazar decisiones como hechos.** Si algo es una recomendación o interpretación, se presenta como tal, no como verdad técnica absoluta.
 - **Si se detecta un error propio, se reconoce explícitamente y sin rodeos.** El registro informal de la conversación no reduce este estándar.
 - El contexto corporativo y la naturaleza del proyecto (documentación que puede ser leída por terceros) hacen que este principio sea especialmente relevante desde el primer día, no algo a construir con el tiempo.
+
+### Flujo de trabajo: crítica post-commit (auditoría honesta)
+
+> Método de trabajo adoptado específicamente porque el repositorio es público y el ejercicio analiza la experiencia de vibecoding. Busca que los errores cometidos por la IA o el usuario queden visibles y auditables, no escondidos en revisiones previas al commit.
+
+- **Los archivos se comitean tal como se generan**, sin revisiones extensivas previas por parte del usuario.
+- **La revisión crítica ocurre después del commit**, no antes. Si se detectan problemas, se corrigen en commits subsiguientes con mensajes descriptivos que explican qué estaba mal y qué se arregló.
+- El historial de Git se convierte así en un **log auditable** de errores y correcciones, que forma parte del valor analítico del ejercicio.
+- Se evita explícitamente el patrón de "arreglar silenciosamente en memoria" antes de que los cambios lleguen al repositorio remoto.
+- Excepción razonable: errores de sintaxis flagrantes o datos personales filtrados deben corregirse antes del commit, porque no son "errores analíticos" sino fallas operativas.
 
 ### Acciones personalizadas
 
@@ -357,6 +372,7 @@ Durante el troubleshooting de conexión PC↔teléfono, se ejecutó `npx expo st
 | 23/04/2026 | Establecer protocolo de validación de herramientas antes de ejecutar | Lección directa del incidente; ver sección "Marco de trabajo" |
 | 23/04/2026 | Unificar documentación y código bajo `C:\dev\marginalia\` | Facilita respaldo unificado en GitHub. Decisión pendiente de ejecución |
 | 23/04/2026 | Reevaluar stack técnico antes de reinstalar Node | No repetir instalaciones hasta tener certeza del camino correcto |
+| 24/04/2026 | Repositorio GitHub **público** | Al ser entregable del ejercicio laboral, la visibilidad pública facilita compartirlo como portfolio. Implica que toda la documentación debe estar sanitizada (sin datos personales, sin identificación del empleador, sin procedimientos internos) antes de cada push. |
 
 ---
 

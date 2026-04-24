@@ -14,6 +14,7 @@
 | 1.1 | 22/04/2026 | Ajustada ubicación del proyecto de prueba a `C:\dev\` (fuera de OneDrive). |
 | 1.2 | 22/04/2026 | Troubleshooting ampliado significativamente con problemas reales encontrados: spawn UNKNOWN por OneDrive, Expo con 127.0.0.1, red clasificada como Pública, restricciones de Xiaomi. Agregada sección de comandos útiles. Checklist marcado como completo. |
 | 1.3 | 24/04/2026 | Limpieza de referencias al nombre de la empresa, reemplazadas por "entorno corporativo" genérico. |
+| 1.4 | 24/04/2026 | Agregados warnings explícitos sobre el uso de `npx expo start --tunnel`. Eliminada la sugerencia activa de usar tunnel como solución a aislamiento de red. |
 
 **Nota:** Este documento refleja el entorno inicial basado en Expo. Tras el incidente de ngrok del 23/04/2026, parte del entorno fue desinstalado. Las decisiones sobre el nuevo stack pueden requerir un nuevo documento o una revisión mayor de este.
 
@@ -411,6 +412,8 @@ Los valores exactos del proxy hay que pedirlos al equipo de IT de la empresa.
 
 ### Problema: `spawn UNKNOWN` al ejecutar `npx expo start --tunnel`
 
+> ⚠️ **Este troubleshooting se mantiene como referencia histórica, pero `--tunnel` NO debe usarse en entornos corporativos.** El modo tunnel descarga `ngrok` (herramienta de tunneling reverso) y puede disparar controles de seguridad con consecuencias graves. Ver `04_tecnologias_rechazadas.md`.
+
 Error que ocurre cuando Node intenta ejecutar el binario de ngrok pero algo lo interfiere silenciosamente al lanzarse.
 
 **Causa más común:** El proyecto está dentro de una carpeta sincronizada por **OneDrive** (o Google Drive, Dropbox, etc.). Estos servicios "agarran" archivos en tiempo real para subirlos, y si lo hacen justo cuando Node intenta ejecutarlos, el proceso falla.
@@ -469,7 +472,9 @@ New-NetFirewallRule -DisplayName "Expo Metro Bundler" -Direction Inbound -LocalP
 
 **Causa 3 — Aislamiento de red ("Client Isolation") en la Wi-Fi.**
 Algunas redes (especialmente corporativas o Wi-Fi públicas) impiden que los dispositivos se vean entre sí. Síntoma: hasta el ping falla.
-**Solución:** usar el hotspot personal del teléfono con la computadora conectada a él, o probar el modo tunnel (`npx expo start --tunnel`) que bypasea la red local usando los servidores de Expo como intermediarios.
+**Solución:** usar el hotspot personal del teléfono con la computadora conectada a él.
+
+> ⚠️ **NO usar `npx expo start --tunnel` como alternativa.** El modo tunnel de Expo descarga automáticamente `ngrok` (una herramienta de tunneling reverso) que dispara alertas de seguridad en entornos corporativos y puede generar consecuencias graves (un incidente real en este proyecto resultó en aproximadamente un día de trabajo perdido). Ver `04_tecnologias_rechazadas.md` para el detalle completo.
 
 **Causa 4 — Restricciones del teléfono (común en Xiaomi/MIUI, Huawei, OnePlus).**
 Estos fabricantes tienen sistemas agresivos de ahorro de energía que pueden bloquear conexiones de red de apps aunque estén en primer plano.

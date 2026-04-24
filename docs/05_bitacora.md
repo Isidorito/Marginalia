@@ -15,6 +15,7 @@
 | 1.2 | 24/04/2026 | Limpieza de referencias al nombre de la empresa. |
 | 1.3 | 24/04/2026 | Referencia al proyecto de prueba `hola-mundo` generalizada a "proyecto genérico de prueba", ya que el proyecto específico fue eliminado. |
 | 1.4 | 24/04/2026 | Sanitización del lenguaje sobre el incidente de ngrok y renombrado de métrica "Incidentes corporativos" a "Incidentes de seguridad". |
+| 1.5 | 24/04/2026 | Agregada métrica "Cantidad de tokens consumidos" a las métricas del proceso de vibecoding. Incorporada a las tablas retroactivas, dashboard y template. |
 
 ---
 
@@ -27,6 +28,7 @@ Cada sesión se registra con los siguientes datos:
 - **Iteraciones hasta completar cada tarea clave.** 1 iteración = salió al primer intento; N iteraciones = hubo que reintentar N veces.
 - **Porcentaje de código generado por IA.** El objetivo del desafío es 100% IA; esta métrica registra si se respeta o cuándo se sale de ese marco. **Solo aplica a partir de la fase de build.** Antes de que exista código, esta métrica se marca como N/A porque medirla no tiene sentido.
 - **Cantidad de prompts** enviados en la sesión. Proxy grueso de la "cantidad de intercambio" con la IA. Valores altos con progreso bajo indican fricción.
+- **Cantidad de tokens consumidos** (entrada + salida) en la sesión. Métrica relevante para estimar el costo real del desarrollo asistido por IA en un contexto corporativo. No mide calidad del trabajo pero sí el consumo efectivo del recurso. Se estima a partir de la interfaz si está disponible, o se aproxima en base a la longitud del intercambio.
 - **Bloqueos significativos.** Lista de problemas que detuvieron el avance; qué los causó y cómo se resolvieron.
 
 **Métricas del producto:**
@@ -79,6 +81,7 @@ Primera sesión del proyecto. Se cubrió la Fase 1 completa (definición de la a
 | Iteraciones hasta completar tarea principal | Fase 1: 1 iteración conceptual. Fase 2: múltiples iteraciones por bloqueos técnicos. |
 | % código generado por IA | N/A — fase sin código |
 | Cantidad de prompts | No medida retroactivamente |
+| Cantidad de tokens consumidos | No medida retroactivamente |
 | Funcionalidades MVP completadas | 0 / 14 |
 | Pantallas funcionales | 0 / 5 |
 | Bugs abiertos / cerrados | 0 / 0 |
@@ -116,6 +119,7 @@ Sesión dedicada principalmente a **gestionar las consecuencias de un incidente 
 | Iteraciones hasta completar tarea principal | N/A — sesión de gobernanza, no de construcción |
 | % código generado por IA | N/A — fase sin código |
 | Cantidad de prompts | No medida retroactivamente |
+| Cantidad de tokens consumidos | No medida retroactivamente |
 | Funcionalidades MVP completadas | 0 / 14 |
 | Pantallas funcionales | 0 / 5 |
 | Bugs abiertos / cerrados | 0 / 0 (incidente de ngrok no cuenta como bug de la app) |
@@ -137,6 +141,7 @@ Estado al cierre de la última sesión registrada (23/04/2026):
 |---------|--------------|
 | Sesiones totales | 2 |
 | Tiempo invertido total | No medido (a partir de sesión 3 se mide) |
+| Tokens consumidos totales | No medido (a partir de sesión 3 se mide) |
 | Fase actual | Fase 2 (en revisión) |
 | Funcionalidades MVP completadas | 0 / 14 (0%) |
 | Pantallas funcionales | 0 / 5 (0%) |
@@ -171,6 +176,7 @@ Cada sesión se registra con esta estructura:
 | Iteraciones hasta completar tarea principal | N |
 | % código generado por IA | X% (o N/A si aún no hay código) |
 | Cantidad de prompts | N |
+| Cantidad de tokens consumidos | N |
 | Funcionalidades MVP completadas | X / 14 |
 | Pantallas funcionales | X / 5 |
 | Bugs abiertos / cerrados | X / Y |
